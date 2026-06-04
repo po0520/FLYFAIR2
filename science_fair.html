@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科學展翼夢想起飛 — 紙飛機競賽暨科學闖關活動</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+
+  :root {
+    --sky: #0ea5e9;
+    --deep: #0c2461;
+    --gold: #fbbf24;
+    --orange: #f97316;
+    --white: #f0f9ff;
+    --cloud: rgba(255,255,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: linear-gradient(160deg, #0c2461 0%, #1e3a8a 40%, #0ea5e9 100%);
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+  }
+
+  /* Clouds */
+  .cloud {
+    position: fixed;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+  .c1 { width: 200px; height: 60px; top: 10%; left: -40px; animation: drift 18s linear infinite; }
+  .c2 { width: 140px; height: 45px; top: 30%; right: -30px; animation: drift2 22s linear infinite; }
+  .c3 { width: 260px; height: 70px; top: 65%; left: -60px; animation: drift 26s linear infinite 4s; }
+
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(120vw); }
+  }
+  @keyframes drift2 {
+    from { transform: translateX(0); }
+    to { transform: translateX(-120vw); }
+  }
+
+  /* Paper plane decoration */
+  .plane-deco {
+    position: fixed;
+    font-size: 2.5rem;
+    pointer-events: none;
+    animation: fly 12s ease-in-out infinite;
+    opacity: 0.25;
+  }
+  .p1 { top: 15%; left: 5%; animation-delay: 0s; }
+  .p2 { top: 50%; right: 8%; animation-delay: 3s; font-size: 1.8rem; }
+  .p3 { top: 78%; left: 15%; animation-delay: 6s; font-size: 2rem; }
+
+  @keyframes fly {
+    0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+    50% { transform: translate(20px, -15px) rotate(5deg); }
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    position: relative;
+  }
+
+  .event-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--deep);
+    font-weight: 900;
+    font-size: 0.85rem;
+    padding: 0.3rem 1.2rem;
+    border-radius: 99px;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 15px rgba(251,191,36,0.4);
+  }
+
+  .hero-title {
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.2;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title .highlight {
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-plane {
+    font-size: 5rem;
+    display: block;
+    margin: 0.5rem auto;
+    animation: soar 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3));
+  }
+
+  @keyframes soar {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+
+  /* ===== TIMELINE ===== */
+  .section-title {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    margin: 2rem 0 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    content: '';
+    height: 2px;
+    width: 40px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .timeline {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .tl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--cloud);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .tl-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  }
+
+  .tl-time {
+    background: var(--gold);
+    color: var(--deep);
+    font-weight: 900;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .tl-content { flex: 1; }
+
+  .tl-name {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    color: #bfdbfe;
+  }
+
+  .tl-desc {
+    font-size: 0.85rem;
+    opacity: 0.82;
+    line-height: 1.5;
+  }
+
+  .tl-tag {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    margin-top: 0.3rem;
+  }
+
+  /* ===== PRIZE BANNER ===== */
+  .prize-banner {
+    max-width: 520px;
+    margin: 1.5rem auto 0;
+    padding: 0 1.2rem;
+  }
+
+  .prize-card {
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    border-radius: 16px;
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 8px 30px rgba(249,115,22,0.4);
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 8px 30px rgba(249,115,22,0.4); }
+    50% { box-shadow: 0 8px 40px rgba(249,115,22,0.7); }
+  }
+
+  .prize-icon { font-size: 2.4rem; flex-shrink: 0; }
+
+  .prize-text { color: #1c1917; }
+  .prize-text strong { display: block; font-size: 1.1rem; font-weight: 900; }
+  .prize-text span { font-size: 0.82rem; font-weight: 500; }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    max-width: 520px;
+    margin: 2rem auto;
+    padding: 0 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* ===== RULES ===== */
+  .rules-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 1.2rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .rule-card {
+    background: var(--cloud);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .rule-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.2rem;
+    background: rgba(255,255,255,0.1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .rule-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+  .rule-title-text {
+    flex: 1;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .rule-label {
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 0.15rem 0.5rem;
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+  }
+
+  .rule-chevron {
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+    opacity: 0.6;
+  }
+
+  .rule-card.open .rule-chevron { transform: rotate(180deg); }
+
+  .rule-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .rule-card.open .rule-body { max-height: 600px; }
+
+  .rule-inner {
+    padding: 1rem 1.2rem 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .rule-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .rule-points li {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    opacity: 0.9;
+  }
+
+  .rule-points li::before {
+    content: '▸';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  .science-tag {
+    display: inline-block;
+    margin-top: 0.7rem;
+    background: rgba(14,165,233,0.3);
+    border: 1px solid rgba(14,165,233,0.5);
+    color: #bae6fd;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 1.5rem 1.5rem 2.5rem;
+    opacity: 0.65;
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+
+  /* Entrance animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.6s forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+  .delay-5 { animation-delay: 0.65s; }
+</style>
+</head>
+<body>
+
+<!-- Decorations -->
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="plane-deco p1">✈</div>
+<div class="plane-deco p2">✈</div>
+<div class="plane-deco p3">✈</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="event-badge fade-up">🔬 科學活動 · 大道館</div>
+  <div class="hero-plane fade-up delay-1">✈️</div>
+  <h1 class="hero-title fade-up delay-2">
+    科學展翼<span class="highlight">夢想起飛</span>
+  </h1>
+  <p class="hero-subtitle fade-up delay-3">紙飛機競賽 暨 科學闖關活動</p>
+</div>
+
+<!-- TIMELINE -->
+<div class="section-title fade-up delay-3">📋 活動流程</div>
+
+<div class="timeline fade-up delay-4">
+  <div class="tl-item">
+    <div class="tl-time">14:10–14:15</div>
+    <div class="tl-content">
+      <div class="tl-name">集合 ＆ 規則說明</div>
+      <div class="tl-desc">全體到大道館集合，公告競賽規則與注意事項</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-time">14:15–14:25</div>
+    <div class="tl-content">
+      <div class="tl-name">✈ 個人賽</div>
+      <div class="tl-desc">比賽距離遠近，各憑本事一決高下！</div>
+      <span class="tl-tag">🏅 距離最遠者勝</span>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-time">14:25 起</div>
+    <div class="tl-content">
+      <div class="tl-name">🚀 團體賽</div>
+      <div class="tl-desc">以班級為單位組隊競賽，累積積分爭奪第一！</div>
+      <span class="tl-tag">🏆 積分最高者勝</span>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-time">14:25–14:55</div>
+    <div class="tl-content">
+      <div class="tl-name">🔬 科學闖關</div>
+      <div class="tl-desc">同步開放三個科學關卡，闖過三關即可領取禮物，並參加抽獎！</div>
+      <span class="tl-tag">🎁 過三關得禮物 ＋ 抽獎機會</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRIZE -->
+<div class="prize-banner fade-up delay-5">
+  <div class="prize-card">
+    <div class="prize-icon">🎁</div>
+    <div class="prize-text">
+      <strong>競賽獎金豐富！</strong>
+      <span>個人賽 ＆ 團體賽均設豐厚獎項，勇於挑戰就有機會獲獎！</span>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="divider fade-up delay-5">科學闖關說明</div>
+
+<!-- RULES -->
+<div class="rules-wrap fade-up delay-5">
+
+  <div class="rule-card" onclick="this.classList.toggle('open')">
+    <div class="rule-header">
+      <div class="rule-icon">🪙</div>
+      <div class="rule-title-text">一翻即中 — 慣性大挑戰</div>
+      <div class="rule-label">關卡 1</div>
+      <div class="rule-chevron">▼</div>
+    </div>
+    <div class="rule-body">
+      <div class="rule-inner">
+        <ul class="rule-points">
+          <li>將硬幣放在手背上，快速將手翻轉並嘗試接住硬幣。</li>
+          <li>翻手速度夠快，手掌就能在硬幣落下前接住它。</li>
+          <li>硬幣因慣性暫留原位，接著受重力向下落，快手就是關鍵！</li>
+        </ul>
+        <div class="science-tag">🧪 牛頓第一運動定律（慣性）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-card" onclick="this.classList.toggle('open')">
+    <div class="rule-header">
+      <div class="rule-icon">✈️</div>
+      <div class="rule-title-text">神準飛行員 — 飛越障礙</div>
+      <div class="rule-label">關卡 2</div>
+      <div class="rule-chevron">▼</div>
+    </div>
+    <div class="rule-body">
+      <div class="rule-inner">
+        <ul class="rule-points">
+          <li>站在指定位置，將紙飛機朝目標投擲，讓紙飛機順利穿過羽球拍中央的洞口。</li>
+          <li>紙飛機投出後會因慣性繼續前進，沒有外力就保持原本飛行路徑。</li>
+          <li>飛得越快，空氣阻力越大；飛機設計不同，飛行距離與穩定度也不同。</li>
+        </ul>
+        <div class="science-tag">🧪 牛頓第一定律 ＋ 空氣阻力</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-card" onclick="this.classList.toggle('open')">
+    <div class="rule-header">
+      <div class="rule-icon">💨</div>
+      <div class="rule-title-text">看不見的空氣力量 — 空氣砲熄燭挑戰</div>
+      <div class="rule-label">關卡 3</div>
+      <div class="rule-chevron">▼</div>
+    </div>
+    <div class="rule-body">
+      <div class="rule-inner">
+        <ul class="rule-points">
+          <li>在指定距離內，使用空氣砲將蠟燭吹熄，15 秒內打掉 7 個燭火！</li>
+          <li>空氣砲發射時形成穩定前進的「空氣渦環」，能遠距離集中能量。</li>
+          <li>渦環撞擊燭火：擾動火焰使其失去穩定，同時帶走熱量讓燃燒中斷。</li>
+        </ul>
+        <div class="science-tag">🧪 空氣壓力 ＋ 流體動力學</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  歡迎有興趣的導師帶著班級到<strong>大道館</strong>共襄盛舉 🎉<br>
+  過三關領禮物，還可以抽獎！
+</div>
+
+</body>
+</html>
